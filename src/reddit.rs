@@ -56,7 +56,7 @@ pub struct Wallpaper {
     pub url: String,
 }
 
-const API_URL: &str = "https://www.reddit.com/r/WQHD_Wallpaper/.json";
+const API_URL: &str = "https://www.reddit.com/r/wallpapers/.json";
 
 pub async fn get_random_wallpaper() -> Result<Wallpaper> {
     let mut resp = ureq::get(API_URL).call()?;
