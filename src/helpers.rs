@@ -1,8 +1,8 @@
 use anyhow::{Result, anyhow};
-use ureq;
-use std::path::PathBuf;
 use home;
+use std::path::PathBuf;
 use std::process::Command;
+use ureq;
 
 pub async fn download(url: &str, writer: &mut impl std::io::Write) -> Result<()> {
     let resp = ureq::get(url).call()?;
@@ -22,14 +22,23 @@ pub fn set_wallpaper(absolute_path: &str) -> Result<()> {
         absolute_path
     );
 
-    let output = Command::new("osascript")
-        .arg("-e")
-        .arg(&script)
-        .output()?;
+    let output = Command::new("osascript").arg("-e").arg(&script).output()?;
 
     if !output.status.success() {
         return Err(anyhow!("Failed to set wallpaper via osascript"));
     }
 
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+pub fn set_wallpaper(absolute_path: &str) -> Result<()> {
+    let output = Command::new("feh")
+        .arg("--bg-fill")
+        .arg(absolute_path)
+        .output()?;
+    if !output.status.success() {
+        return Err(anyhow!("Failed to set wallpaper via feh"));
+    }
     Ok(())
 }
