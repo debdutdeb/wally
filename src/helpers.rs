@@ -33,12 +33,13 @@ pub fn set_wallpaper(absolute_path: &str) -> Result<()> {
 
 #[cfg(target_os = "linux")]
 pub fn set_wallpaper(absolute_path: &str) -> Result<()> {
-    let output = Command::new("feh")
-        .arg("--bg-fill")
-        .arg(absolute_path)
-        .output()?;
-    if !output.status.success() {
-        return Err(anyhow!("Failed to set wallpaper via feh"));
-    }
-    Ok(())
+    Ok(wallpaper::set_from_path(&absolute_path).unwrap())
+    // let output = Command::new("feh")
+    //     .arg("--bg-fill")
+    //     .arg(absolute_path)
+    //     .output()?;
+    // if !output.status.success() {
+    //     return Err(anyhow!("Failed to set wallpaper via feh"));
+    // }
+    // Ok(())
 }
